@@ -91,6 +91,8 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--berry);outline-offs
 .chips span{font-size:14px;color:var(--soft);font-weight:700}
 .chips button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--card);font-weight:700;font-size:15px}
 .chips button[aria-pressed=true]{background:var(--berry);color:var(--onb)}
+#tamf{min-height:40px;padding:0 36px 0 14px;border-radius:999px;border:0;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23555' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;font:700 15px Nunito,sans-serif;color:inherit;-webkit-appearance:none;appearance:none}
+#tamf.on{background-color:var(--berry);color:var(--onb);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E")}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;padding-bottom:40px}
 .p{background:var(--card);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
 .ph{display:block;width:100%;aspect-ratio:2/3;background-color:var(--line);background-repeat:no-repeat}
@@ -116,6 +118,7 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--berry);outline-offs
   <p class="note" id="total-cat"></p>
   <div class="sbox"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input class="search" id="q" type="search" placeholder="Buscar: algodão, viscose, infantil, rosa…" aria-label="Buscar produtos" autocomplete="off"><button type="button" class="sclear" id="qclear" aria-label="Limpar busca" hidden>×</button></div>
   <div class="chips" id="pub"><span>Para quem:</span></div>
+  <div class="chips"><label for="tamf"><span>Tamanho:</span></label><select id="tamf"><option value="">Todos</option></select></div>
   <div class="chips" id="chips"><span>Tecidos:</span></div>
   <div class="filters" id="cats"></div>
   <p class="note" id="res" aria-live="polite"></p>
@@ -240,6 +243,14 @@ const tem=(s,w)=>s.includes(w)||(w.length>3&&/s$/.test(w)&&s.includes(w.replace(
 PRODUTOS.forEach(p=>{const g=fold(p.cores.map(c=>c.info.join(' ')).join(' '));const inf=p.med==='inf'||/infantil|filha|filho|macacao/.test(fold(p.nome));
   p._pub=inf?['Infantil']:[...(/genero: (feminino|unissex)/.test(g)?['Feminino']:[]),...(/genero: (masculino|unissex)/.test(g)?['Masculino']:[])]});
 const PUB=['Feminino','Masculino','Infantil'];let pub='';
+/* tamanhos: "N°1", "Nº 3" e "1" são o mesmo tamanho */
+const nt=s=>String(s).toUpperCase().replace(/^N\s*[°º]\s*/,'').replace(/\s+/g,'');
+const T_AD=['PP','P','M','G','GG','EG','G1','G2','G3'],T_INF=['RN','1','2','3','4','5','6','8','10','12','14','16'];
+PRODUTOS.forEach(p=>{p._pet=/\bpet\b/.test(fold(p.nome))});
+const ntp=(p,t)=>(p._pet?'PET':'')+nt(t);
+const TEM_T=new Set(PRODUTOS.flatMap(p=>p.cores.flatMap(c=>c.tam.map(t=>ntp(p,t)))));
+let tamF='';
+const corT=p=>tamF?p.cores.find(c=>c.tam.some(t=>ntp(p,t)===tamF)):p.cores[0];
 const TECIDOS=['Algodão','Viscose','Viscolycra','Liganete','Soft touch','Malha','Moletinho','Atoalhado'].filter(t=>PRODUTOS.some(p=>p._s.includes(fold(t))));
 
 /* prazo */
@@ -260,12 +271,13 @@ let cat='Todos',q='';
 $('cats').innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)} <small>${c==='Todos'?PRODUTOS.length:PRODUTOS.filter(p=>p.cat===c).length}</small></button>`).join('');
 function render(){
   const ts=termos(q);
-  const list=PRODUTOS.filter(p=>(cat==='Todos'||p.cat===cat)&&(!pub||p._pub.includes(pub))&&ts.every(t=>tem(p._s,t)));
+  const list=PRODUTOS.filter(p=>(cat==='Todos'||p.cat===cat)&&(!pub||p._pub.includes(pub))&&(!tamF||corT(p))&&ts.every(t=>tem(p._s,t)));
+  $('tamf').classList.toggle('on',!!tamF);
   $('pub').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===pub));
   $('qclear').hidden=!q;
   $('chips').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',fold(q).trim()===fold(b.textContent)));
-  $('res').textContent=q||pub||cat!=='Todos'?`${list.length} ${list.length===1?'modelo encontrado':'modelos encontrados'}`:'';
-  $('grid').innerHTML=list.length?list.map(p=>{const c=p.cores[0];return `<article class="p" data-r="${esc(p.ref)}">
+  $('res').textContent=q||pub||tamF||cat!=='Todos'?`${list.length} ${list.length===1?'modelo encontrado':'modelos encontrados'}`:'';
+  $('grid').innerHTML=list.length?list.map(p=>{const c=corT(p);return `<article class="p" data-r="${esc(p.ref)}">
     <button type="button" class="see" aria-label="Ver ${esc(p.nome)}"><span class="ph" role="img" aria-label="${esc(p.nome)}" data-bg="${esc(c.capa)}"></span></button>
     <div class="in"><small>${esc(p.cat)} · Ref. ${esc(p.modelo)}</small><button type="button" class="see"><h3>${esc(p.nome)}</h3></button>
     <div class="dots">${p.cores.slice(0,6).map(k=>`<i title="${esc(k.nome)}" data-bg="${esc(k.capa)}"></i>`).join('')}<span>${p.cores.length===1?'1 cor':p.cores.length+' cores'}</span></div>
@@ -278,6 +290,9 @@ render();
 $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$('cats').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
 $('q').oninput=e=>{q=e.target.value;render()};
 $('pub').insertAdjacentHTML('beforeend',PUB.map(t=>`<button type="button">${esc(t)}</button>`).join(''));
+{const og=(l,a,pre='',rot=t=>t)=>{a=a.filter(t=>TEM_T.has(pre+t));return a.length?`<optgroup label="${l}">${a.map(t=>`<option value="${pre+t}">${rot(t)}</option>`).join('')}</optgroup>`:''};
+ $('tamf').insertAdjacentHTML('beforeend',og('Adulto',T_AD)+og('Infantil',T_INF,'',t=>'Nº '+t)+og('Pet',[...T_AD,...T_INF],'PET',t=>'Pet '+(/^\d/.test(t)?'Nº '+t:t))+(TEM_T.has('U')?'<option value="U">Tamanho único</option>':''));}
+$('tamf').onchange=e=>{tamF=e.target.value;render()};
 $('pub').onclick=e=>{const b=e.target.closest('button');if(!b)return;pub=pub===b.textContent?'':b.textContent;render()};
 $('chips').insertAdjacentHTML('beforeend',TECIDOS.map(t=>`<button type="button">${esc(t)}</button>`).join(''));
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;q=b.getAttribute('aria-pressed')==='true'?'':b.textContent;$('q').value=q;render()};
@@ -350,7 +365,7 @@ function paint(){
   g.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{foto=Math.round(g.scrollLeft/g.clientWidth);$('dbox').querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-current',+b.dataset.th===foto))},80)});
 }
 const go=i=>{const g=$('gal'),n=g.children.length;foto=(i+n)%n;g.scrollTo({left:foto*g.clientWidth,behavior:'smooth'})};
-function det(p){cur=p;ci=p.cores[0];tam=null;qn=1;paint();$('det').classList.add('on');$('dbox').scrollTop=0;document.body.style.overflow='hidden'}
+function det(p){cur=p;ci=corT(p)||p.cores[0];tam=tamF?ci.tam.find(t=>ntp(p,t)===tamF)||null:null;qn=1;paint();$('det').classList.add('on');$('dbox').scrollTop=0;document.body.style.overflow='hidden'}
 const closeDet=()=>{$('det').classList.remove('on');document.body.style.overflow=''};
 $('det').onclick=e=>{
   const t=e.target;
