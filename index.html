@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Majubi Pijamas</title>
-<meta name="claude:search" content="Loja virtual de pijamas da Majubi para pedidos por encomenda, com catálogo de pijamas, camisolas e robes, roupões e acessórios. A cliente abre cada modelo, escolhe a cor, pode buscar por tecido, cor ou tipo com a lupa, vê as fotos, a descrição e a tabela de medidas, escolhe tamanho e quantidade e envia o pedido pronto pelo WhatsApp. Visual em tons pastel com ursinho dormindo, como uma vitrine de catálogo feminino, masculino e infantil.">
+<meta name="claude:search" content="Loja virtual de pijamas da Majubi para pedidos por encomenda, com catálogo de pijamas, camisolas e robes, roupões e acessórios. A cliente abre cada modelo, escolhe a cor, pode buscar por tecido, cor ou tipo com a lupa e filtrar por feminino, masculino ou infantil, vê as fotos, a descrição e a tabela de medidas, escolhe tamanho e quantidade e envia o pedido pronto pelo WhatsApp. Visual em tons pastel com ursinho dormindo, como uma vitrine de catálogo feminino, masculino e infantil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -115,6 +115,7 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--berry);outline-offs
   <h2 style="font-size:32px;margin-top:8px">Catálogo</h2>
   <p class="note" id="total-cat"></p>
   <div class="sbox"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input class="search" id="q" type="search" placeholder="Buscar: algodão, viscose, infantil, rosa…" aria-label="Buscar produtos" autocomplete="off"><button type="button" class="sclear" id="qclear" aria-label="Limpar busca" hidden>×</button></div>
+  <div class="chips" id="pub"><span>Para quem:</span></div>
   <div class="chips" id="chips"><span>Tecidos:</span></div>
   <div class="filters" id="cats"></div>
   <p class="note" id="res" aria-live="polite"></p>
@@ -236,6 +237,9 @@ PRODUTOS.forEach(p=>{p._s=fold([p.nome,p.modelo,p.cat,...p.cores.map(c=>`${c.nom
 const STOP=new Set(['de','da','do','das','dos','e','em','com','para','pra','o','a','os','as','um','uma']);
 const termos=t=>fold(t).split(/[\s,]+/).filter(w=>w&&!STOP.has(w));
 const tem=(s,w)=>s.includes(w)||(w.length>3&&/s$/.test(w)&&s.includes(w.replace(/(oes|aes)$/,'ao').replace(/s$/,'')));
+PRODUTOS.forEach(p=>{const g=fold(p.cores.map(c=>c.info.join(' ')).join(' '));const inf=p.med==='inf'||/infantil|filha|filho|macacao/.test(fold(p.nome));
+  p._pub=inf?['Infantil']:[...(/genero: (feminino|unissex)/.test(g)?['Feminino']:[]),...(/genero: (masculino|unissex)/.test(g)?['Masculino']:[])]});
+const PUB=['Feminino','Masculino','Infantil'];let pub='';
 const TECIDOS=['Algodão','Viscose','Viscolycra','Liganete','Soft touch','Malha','Moletinho','Atoalhado'].filter(t=>PRODUTOS.some(p=>p._s.includes(fold(t))));
 
 /* prazo */
@@ -256,10 +260,11 @@ let cat='Todos',q='';
 $('cats').innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)} <small>${c==='Todos'?PRODUTOS.length:PRODUTOS.filter(p=>p.cat===c).length}</small></button>`).join('');
 function render(){
   const ts=termos(q);
-  const list=PRODUTOS.filter(p=>(cat==='Todos'||p.cat===cat)&&ts.every(t=>tem(p._s,t)));
+  const list=PRODUTOS.filter(p=>(cat==='Todos'||p.cat===cat)&&(!pub||p._pub.includes(pub))&&ts.every(t=>tem(p._s,t)));
+  $('pub').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===pub));
   $('qclear').hidden=!q;
   $('chips').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',fold(q).trim()===fold(b.textContent)));
-  $('res').textContent=q||cat!=='Todos'?`${list.length} ${list.length===1?'modelo encontrado':'modelos encontrados'}`:'';
+  $('res').textContent=q||pub||cat!=='Todos'?`${list.length} ${list.length===1?'modelo encontrado':'modelos encontrados'}`:'';
   $('grid').innerHTML=list.length?list.map(p=>{const c=p.cores[0];return `<article class="p" data-r="${esc(p.ref)}">
     <button type="button" class="see" aria-label="Ver ${esc(p.nome)}"><span class="ph" role="img" aria-label="${esc(p.nome)}" data-bg="${esc(c.capa)}"></span></button>
     <div class="in"><small>${esc(p.cat)} · Ref. ${esc(p.modelo)}</small><button type="button" class="see"><h3>${esc(p.nome)}</h3></button>
@@ -272,6 +277,8 @@ function render(){
 render();
 $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$('cats').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
 $('q').oninput=e=>{q=e.target.value;render()};
+$('pub').insertAdjacentHTML('beforeend',PUB.map(t=>`<button type="button">${esc(t)}</button>`).join(''));
+$('pub').onclick=e=>{const b=e.target.closest('button');if(!b)return;pub=pub===b.textContent?'':b.textContent;render()};
 $('chips').insertAdjacentHTML('beforeend',TECIDOS.map(t=>`<button type="button">${esc(t)}</button>`).join(''));
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;q=b.getAttribute('aria-pressed')==='true'?'':b.textContent;$('q').value=q;render()};
 $('qclear').onclick=()=>{q='';$('q').value='';render();$('q').focus()};
