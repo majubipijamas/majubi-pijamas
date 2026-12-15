@@ -27,14 +27,15 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--berry);outline-offs
 .top .wrap{display:flex;align-items:center;gap:12px;height:64px}
 .top img{height:48px;border-radius:12px}
 .top b{font-family:Fredoka;font-size:22px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:400px){.top b{font-size:18px}.cartbtn{padding:0 12px}}
+@media(max-width:480px){.top .pj{display:none}}
+@media(max-width:360px){.top b{font-size:18px}.cartbtn{padding:0 12px}}
 .lupa{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:2px solid var(--berry);border-radius:50%;background:transparent;color:var(--berry)}
 .cartbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--berry);color:var(--onb);font-weight:800}
 .cartbtn span{background:var(--onb);color:var(--berry);border-radius:999px;padding:0 8px;font-size:14px}
 </style>
 <header class="top"><div class="wrap">
   <img src="logo.jpg" alt="Majubi">
-  <b>Majubi Pijamas</b>
+  <b>Majubi<span class="pj"> Pijamas</span></b>
   <button class="lupa" id="lupa" type="button" aria-label="Buscar produtos"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
   <button class="cartbtn" id="openCart">Meu pedido <span id="count">0</span></button>
 </div></header>
