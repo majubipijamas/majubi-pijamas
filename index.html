@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Majubi Pijamas</title>
+<meta name="claude:search" content="Loja virtual de pijamas da Majubi para pedidos por encomenda, com catálogo de pijamas, camisolas e robes, roupões e acessórios. A cliente abre cada modelo, escolhe a cor, pode buscar por tecido, cor ou tipo com a lupa, vê as fotos, a descrição e a tabela de medidas, escolhe tamanho e quantidade e envia o pedido pronto pelo WhatsApp. Visual em tons pastel com ursinho dormindo, como uma vitrine de catálogo feminino, masculino e infantil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffcef,#26221a);--card:light-dark(#fff,#332d22);--ink:light-dark(#3f3424,#f7f0dc);--soft:light-dark(#86775c,#c9bc9c);--pink:#fff1b8;--lilac:light-dark(#fbe7a1,#5c5132);--berry:light-dark(#9a6500,#f5c84c);--onb:light-dark(#fff,#2a2210);--mint:#7fd1bf;--line:light-dark(#f4e9c4,#483f2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding:0 16px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.top img{height:48px;border-radius:12px}
+.top b{font-family:Fredoka;font-size:22px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:400px){.top b{font-size:18px}.cartbtn{padding:0 12px}}
+.lupa{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:2px solid var(--berry);border-radius:50%;background:transparent;color:var(--berry)}
+.cartbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--berry);color:var(--onb);font-weight:800}
+.cartbtn span{background:var(--onb);color:var(--berry);border-radius:999px;padding:0 8px;font-size:14px}
+</style>
+<header class="top"><div class="wrap">
+  <img src="logo.jpg" alt="Majubi">
+  <b>Majubi Pijamas</b>
+  <button class="lupa" id="lupa" type="button" aria-label="Buscar produtos"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+  <button class="cartbtn" id="openCart">Meu pedido <span id="count">0</span></button>
+</div></header>
+
+<style>
+.hero{background:var(--pink);color:#3f3424}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:28px}
+.hero img{width:100%;max-width:420px;justify-self:center;border-radius:32px;box-shadow:0 12px 40px #c9a22033}
+.hero h1{font-size:clamp(34px,6vw,52px);color:#3f3424}
+.hero p{color:#5a4a30;font-size:17px;max-width:34em}
+.prazo{display:inline-flex;flex-direction:column;background:#fff;color:#3f3424;border-radius:20px;padding:14px 20px;margin-top:8px}
+.vip{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;margin:12px 0 0;border-radius:999px;background:#1f8a4c;color:#fff;font-weight:800;text-decoration:none}
+.insta{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.prazo strong{font-family:Fredoka;font-size:26px;color:#9a6500}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.hero img{max-width:260px;order:-1}}
+</style>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Pijamas por encomenda, do jeitinho que você gosta</h1>
+    <p>Escolha os modelos, cores, tamanhos e quantidades e envie seu pedido pelo WhatsApp. Eu junto todos os pedidos e faço a compra direto com a fábrica.</p>
+    <div class="ctas"><div class="prazo" id="prazo"></div><a class="vip" href="https://chat.whatsapp.com/IL1VqGhrHVSL7yPkREipfS" target="_blank" rel="noopener">Entrar no grupo VIP do WhatsApp</a><a class="vip insta" href="https://instagram.com/majubipijamas" target="_blank" rel="noopener">Siga @majubipijamas</a></div>
+  </div>
+  <img src="logo.jpg" alt="Logo Majubi: ursinho dormindo numa nuvem">
+</div></section>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-block:24px}
+.how div{background:var(--card);border-radius:20px;padding:16px}
+.how b{display:block;font-family:Fredoka;font-size:19px}
+.how span{color:var(--soft)}
+@media(max-width:900px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.how{grid-template-columns:1fr}}
+</style>
+<section class="wrap how">
+  <div><b>Escolha</b><span>Abra o modelo, escolha a cor, o tamanho e a quantidade.</span></div>
+  <div><b>Envie</b><span>Finalize e o pedido abre pronto no WhatsApp da Majubi.</span></div>
+  <div><b>Receba</b><span>Depois do fechamento, eu peço à fábrica e aviso a entrega.</span></div>
+  <div><b>Troca fácil</b><span>Não serviu ou não gostou? Aceito troca e devolução em até 7 dias após a entrega.</span></div>
+</section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--lilac);background:transparent;font-weight:700}
+.filters button[aria-pressed=true]{background:var(--lilac);color:var(--ink)}
+.filters small{opacity:.7;font-weight:600}
+.sbox{position:relative;display:flex;align-items:center}
+.sbox>svg{position:absolute;left:16px;color:var(--berry);pointer-events:none}
+.search{width:100%;min-height:54px;border-radius:16px;border:2px solid var(--berry);background:var(--card);padding:0 52px 0 50px;font-size:17px}
+.search::-webkit-search-cancel-button{display:none}
+.sclear{position:absolute;right:6px;width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:24px;color:var(--soft)}
+.sclear[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.chips span{font-size:14px;color:var(--soft);font-weight:700}
+.chips button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--card);font-weight:700;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--berry);color:var(--onb)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;padding-bottom:40px}
+.p{background:var(--card);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.ph{display:block;width:100%;aspect-ratio:2/3;background-color:var(--line);background-repeat:no-repeat}
+.p .ph{border-radius:0}
+.p .in{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.p h3{font-size:17px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.p small{color:var(--soft)}
+.p .pr{font-family:Fredoka;font-size:24px;color:var(--berry);margin-top:auto}
+.dots{display:flex;flex-wrap:wrap;gap:4px}
+.dots i{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background-color:var(--line);background-repeat:no-repeat}
+.dots span{font-size:13px;color:var(--soft);align-self:center}
+.add{min-height:46px;border:0;border-radius:14px;background:var(--berry);color:var(--onb);font-weight:800}
+.note{color:var(--soft);font-size:14px;margin:0 0 12px}
+.empty{grid-column:1/-1;text-align:center;color:var(--soft);padding:40px}
+.qty{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px}
+.qty button{width:40px;min-height:40px;border:0;background:none;font-size:20px;font-weight:800}
+.qty output{width:24px;text-align:center;font-weight:800}
+.see{display:block;width:100%;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit}
+.see:hover h3{text-decoration:underline}
+</style>
+<main class="wrap" id="catalogo">
+  <h2 style="font-size:32px;margin-top:8px">Catálogo</h2>
+  <p class="note" id="total-cat"></p>
+  <div class="sbox"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input class="search" id="q" type="search" placeholder="Buscar: algodão, viscose, infantil, rosa…" aria-label="Buscar produtos" autocomplete="off"><button type="button" class="sclear" id="qclear" aria-label="Limpar busca" hidden>×</button></div>
+  <div class="chips" id="chips"><span>Tecidos:</span></div>
+  <div class="filters" id="cats"></div>
+  <p class="note" id="res" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<style>
+footer{background:var(--lilac);padding:28px 0;margin-top:20px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer a{color:inherit;font-weight:800}
+</style>
+<footer><div class="wrap">
+  <div><b style="font-family:Fredoka;font-size:22px">Majubi Pijamas</b><br>Pedidos por encomenda com fechamento por data.<br>Troca e devolução em até 7 dias após a entrega.<br><a class="vip" href="https://chat.whatsapp.com/IL1VqGhrHVSL7yPkREipfS" target="_blank" rel="noopener">Entrar no grupo VIP</a></div>
+  <div>Instagram: <a href="https://instagram.com/majubipijamas">@majubipijamas</a><br>WhatsApp: <a href="https://wa.me/5531983236510">(31) 98323-6510</a></div>
+</div></footer>
+
+<style>
+.shade{position:fixed;inset:0;background:#0006;z-index:9;display:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:10;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.open .shade{display:block}.open .drawer{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:26px}
+.x{width:44px;height:44px;border:0;border-radius:50%;background:var(--card);font-size:22px}
+.items{flex:1;overflow:auto;padding:12px 16px}
+.it{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.it i{width:56px;height:84px;border-radius:10px;background-repeat:no-repeat}
+.it b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+.it small{color:var(--soft);display:block}
+.it .rm{border:0;background:none;color:var(--berry);font-weight:700;min-height:44px}
+.form{padding:16px;border-top:1px solid var(--line);display:grid;gap:10px;background:var(--card)}
+.form input,.form textarea{width:100%;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:10px 12px}
+.tot{display:flex;justify-content:space-between;font-family:Fredoka;font-size:22px}
+.send{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:16px;background:#25a35a;color:#fff;font-weight:800;text-decoration:none}
+.send[aria-disabled=true]{background:var(--soft);pointer-events:none}
+.msg{font-size:14px;color:var(--soft);margin:0}
+.det{position:fixed;inset:0;z-index:12;display:none;align-items:flex-end;justify-content:center;background:#0006}
+.det.on{display:flex}
+.dbox{background:var(--bg);width:min(980px,100%);max-height:94vh;overflow:auto;border-radius:24px 24px 0 0}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media(min-width:760px){.det{align-items:center}.dbox{border-radius:24px}.galw{position:sticky;top:0}}
+@media(max-width:759px){.dgrid{grid-template-columns:1fr}}
+.galw{position:relative;background:var(--line)}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal .ph{flex:0 0 100%;scroll-snap-align:start}
+@media(min-width:760px){.galw{max-width:min(100%,calc(80vh*2/3));justify-self:center;width:100%}}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:#fffd;color:#3f3424;font-size:22px;font-weight:800;box-shadow:0 2px 8px #0003}
+.nav.l{left:8px}.nav.r{right:8px}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding:8px}
+.thumbs button{flex:none;border:2px solid transparent;border-radius:10px;padding:0;background:none;overflow:hidden}
+.thumbs button[aria-current=true]{border-color:var(--berry)}
+.thumbs i{width:48px;height:72px;display:block;background-repeat:no-repeat}
+.dbody{padding:16px 18px 24px;display:grid;gap:12px}
+.dbody h2{font-size:24px;line-height:1.15}
+.dbody h3{font-size:19px;margin-top:6px}
+.dbody ul{margin:0;padding-left:20px}
+.dbody p{margin:0;white-space:pre-line}
+.dbody table{width:100%;border-collapse:collapse;font-size:15px}
+.dbody th,.dbody td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+.dbody th{background:var(--lilac)}
+.dbody tr.sel td{background:color-mix(in srgb,var(--berry) 14%,transparent);font-weight:800}
+.cores{display:flex;flex-wrap:wrap;gap:8px}
+.cores button{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 4px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
+.cores button i{width:34px;height:34px;border-radius:50%;background-repeat:no-repeat}
+.cores button[aria-pressed=true]{border-color:var(--berry);background:var(--lilac)}
+.tams{display:flex;flex-wrap:wrap;gap:8px}
+.tams button{min-width:48px;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:800}
+.tams button[aria-pressed=true]{border-color:var(--berry);background:var(--berry);color:var(--onb)}
+.buy{display:flex;gap:8px;align-items:stretch}
+.buy .add{flex:1}
+.lbl{font-weight:800;font-size:15px}
+.lbl span{font-weight:600;color:var(--soft)}
+.dtop{position:sticky;top:0;display:flex;justify-content:flex-end;padding:8px;z-index:2;height:0}
+.dtop .x{box-shadow:0 2px 8px #0003}
+.toast{position:fixed;left:50%;bottom:20px;white-space:nowrap;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .2s;z-index:13;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+<div class="shade" id="shade"></div>
+<aside class="drawer" aria-label="Meu pedido">
+  <div class="dh"><h2>Meu pedido</h2><button class="x" id="close" aria-label="Fechar">×</button></div>
+  <div class="items" id="items"></div>
+  <form class="form" id="form">
+    <div class="tot"><span>Total</span><span id="total">R$ 0,00</span></div>
+    <input id="nome" placeholder="Seu nome *" autocomplete="name" required>
+    <input id="cidade" placeholder="Bairro / cidade" autocomplete="address-level2">
+    <textarea id="obs" rows="2" placeholder="Observações (opcional)"></textarea>
+    <a class="send" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido pelo WhatsApp</a>
+    <p class="msg" id="hint">Adicione pelo menos um item e escreva seu nome.</p>
+  </form>
+</aside>
+<div class="toast" id="toast"></div>
+<div class="det" id="det" role="dialog" aria-modal="true" aria-label="Detalhes do produto"><div class="dbox" id="dbox"></div></div>
+
+<script src="produtos.js"></script>
+<script>
+{
+/* ====== CONFIGURAÇÃO — mude aqui ====== */
+const CONFIG = {
+  whatsapp: '5531983236510',   // DDI + DDD + número
+  fechamento: '2026-12-21',    // data limite do pedido atual (ano-mês-dia)
+  marcacao: 2                  // preço de venda = preço do fornecedor × marcação
+};
+/* Os produtos ficam no arquivo produtos.js (custo = valor do fornecedor). */
+const PRODUTOS = window.PRODUTOS || [];
+const MEDIDAS = window.MEDIDAS || {};
+const CATS = ['Pijamas','Camisolas e robes','Roupões','Acessórios'];
+/* ======================================== */
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const preco=p=>Math.round(p.custo*CONFIG.marcacao*100)/100;
+const prod=r=>PRODUTOS.find(p=>p.ref===r);
+const cor=(p,id)=>p&&(p.cores.find(c=>c.id===id)||p.cores[0]);
+const spr=r=>{const [u,i,c,w]=String(r).split('|'),n=+i,C=+c,R=+w;return `background-image:url('${encodeURI(u)}');background-size:${C*100}% ${R*100}%;background-position:${C>1?(n%C)/(C-1)*100:0}% ${R>1?Math.floor(n/C)/(R-1)*100:0}%`};
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.cssText+=';'+spr(e.target.dataset.bg);io.unobserve(e.target)}}),{rootMargin:'600px'}):null;
+const lazy=root=>root.querySelectorAll('[data-bg]').forEach(el=>io?io.observe(el):el.style.cssText+=';'+spr(el.dataset.bg));
+const fold=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+PRODUTOS.forEach(p=>{p._s=fold([p.nome,p.modelo,p.cat,...p.cores.map(c=>`${c.nome} ${c.ref} ${c.titulo} ${c.info.join(' ')}`)].join(' '))});
+const STOP=new Set(['de','da','do','das','dos','e','em','com','para','pra','o','a','os','as','um','uma']);
+const termos=t=>fold(t).split(/[\s,]+/).filter(w=>w&&!STOP.has(w));
+const tem=(s,w)=>s.includes(w)||(w.length>3&&/s$/.test(w)&&s.includes(w.replace(/(oes|aes)$/,'ao').replace(/s$/,'')));
+const TECIDOS=['Algodão','Viscose','Viscolycra','Liganete','Soft touch','Malha','Moletinho','Atoalhado'].filter(t=>PRODUTOS.some(p=>p._s.includes(fold(t))));
+
+/* prazo */
+const hoje=new Date();hoje.setHours(0,0,0,0);
+const [y,m,d]=CONFIG.fechamento.split('-').map(Number);
+const fim=new Date(y,m-1,d);
+const dataTxt=fim.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+const dias=Math.round((fim-hoje)/864e5);
+$('prazo').innerHTML = dias>=0
+  ? `Faça seu pedido até <strong>${dataTxt}</strong>${dias===0?'Fecha hoje!':dias===1?'Falta 1 dia':`Faltam ${dias} dias`}`
+  : `O pedido de ${dataTxt} já fechou. <strong>Próxima rodada</strong>Seu pedido entra na próxima data.`;
+
+/* catálogo */
+const nCores=PRODUTOS.reduce((s,p)=>s+p.cores.length,0);
+$('total-cat').textContent=`${PRODUTOS.length} modelos em ${nCores} cores. Toque no modelo para ver as cores, fotos, descrição e medidas.`;
+const cats=['Todos',...CATS.filter(c=>PRODUTOS.some(p=>p.cat===c)),...new Set(PRODUTOS.map(p=>p.cat).filter(c=>!CATS.includes(c)))];
+let cat='Todos',q='';
+$('cats').innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)} <small>${c==='Todos'?PRODUTOS.length:PRODUTOS.filter(p=>p.cat===c).length}</small></button>`).join('');
+function render(){
+  const ts=termos(q);
+  const list=PRODUTOS.filter(p=>(cat==='Todos'||p.cat===cat)&&ts.every(t=>tem(p._s,t)));
+  $('qclear').hidden=!q;
+  $('chips').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',fold(q).trim()===fold(b.textContent)));
+  $('res').textContent=q||cat!=='Todos'?`${list.length} ${list.length===1?'modelo encontrado':'modelos encontrados'}`:'';
+  $('grid').innerHTML=list.length?list.map(p=>{const c=p.cores[0];return `<article class="p" data-r="${esc(p.ref)}">
+    <button type="button" class="see" aria-label="Ver ${esc(p.nome)}"><span class="ph" role="img" aria-label="${esc(p.nome)}" data-bg="${esc(c.capa)}"></span></button>
+    <div class="in"><small>${esc(p.cat)} · Ref. ${esc(p.modelo)}</small><button type="button" class="see"><h3>${esc(p.nome)}</h3></button>
+    <div class="dots">${p.cores.slice(0,6).map(k=>`<i title="${esc(k.nome)}" data-bg="${esc(k.capa)}"></i>`).join('')}<span>${p.cores.length===1?'1 cor':p.cores.length+' cores'}</span></div>
+    <div class="pr">${brl(preco(p))}</div>
+    <button type="button" class="add pick">Escolher cor e tamanho</button></div></article>`}).join('')
+    :'<p class="empty">Nenhum produto encontrado.</p>';
+  lazy($('grid'));
+}
+render();
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$('cats').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
+$('q').oninput=e=>{q=e.target.value;render()};
+$('chips').insertAdjacentHTML('beforeend',TECIDOS.map(t=>`<button type="button">${esc(t)}</button>`).join(''));
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;q=b.getAttribute('aria-pressed')==='true'?'':b.textContent;$('q').value=q;render()};
+$('qclear').onclick=()=>{q='';$('q').value='';render();$('q').focus()};
+$('lupa').onclick=()=>{$('catalogo').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('q').focus({preventScroll:true}),350)};
+$('grid').onclick=e=>{const card=e.target.closest('.p');if(card&&e.target.closest('.see,.pick'))det(prod(card.dataset.r))};
+
+/* carrinho */
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem('majubi-cart')||'[]').filter(i=>{const p=prod(i.ref);return p&&i.cor&&p.cores.some(c=>c.id===i.cor)})}catch(e){}
+try{$('nome').value=localStorage.getItem('majubi-nome')||'';$('cidade').value=localStorage.getItem('majubi-cidade')||''}catch(e){}
+const save=()=>{try{localStorage.setItem('majubi-cart',JSON.stringify(cart))}catch(e){}};
+let tt;const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1600)};
+const total=()=>cart.reduce((s,i)=>s+preco(prod(i.ref))*i.n,0);
+function msg(){
+  const linhas=cart.map(i=>{const p=prod(i.ref),c=cor(p,i.cor);return `• ${i.n}x ${p.nome}\n   Cor: ${c.nome} – Tam. ${i.tam} – Ref. ${c.ref} – ${brl(preco(p)*i.n)}`});
+  return `Olá, Majubi! Quero fazer meu pedido 🧸\n\n*Nome:* ${$('nome').value.trim()}`+
+    ($('cidade').value.trim()?`\n*Bairro/cidade:* ${$('cidade').value.trim()}`:'')+
+    `\n*Pedido com fechamento em:* ${dataTxt}\n\n${linhas.join('\n')}\n\n*Total:* ${brl(total())}`+
+    ($('obs').value.trim()?`\n\n*Obs:* ${$('obs').value.trim()}`:'');
+}
+function draw(){
+  $('count').textContent=cart.reduce((s,i)=>s+i.n,0);
+  $('items').innerHTML=cart.length?cart.map((i,k)=>{const p=prod(i.ref),c=cor(p,i.cor);return `<div class="it"><i style="${esc(spr(c.capa))}"></i>
+    <div><b>${esc(p.nome)}</b><small>${esc(c.nome)} · Tam. ${esc(i.tam)} · ${i.n} un. · ${brl(preco(p)*i.n)}</small></div>
+    <button type="button" class="rm" data-k="${k}">Remover</button></div>`}).join('')
+    :'<p class="msg" style="padding:24px 0">Seu pedido está vazio. Escolha seus produtos no catálogo.</p>';
+  $('total').textContent=brl(total());
+  const ok=cart.length&&$('nome').value.trim();
+  $('send').setAttribute('aria-disabled',!ok);
+  $('send').href=ok?`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg())}`:'#';
+  $('hint').textContent=ok?'O WhatsApp vai abrir com seu pedido escrito. É só tocar em enviar.':'Adicione pelo menos um item e escreva seu nome.';
+}
+$('items').onclick=e=>{const k=e.target.dataset.k;if(k===undefined)return;cart.splice(+k,1);save();draw()};
+$('form').oninput=()=>{try{localStorage.setItem('majubi-nome',$('nome').value);localStorage.setItem('majubi-cidade',$('cidade').value)}catch(e){}draw()};
+$('form').onsubmit=e=>e.preventDefault();
+$('send').onclick=()=>{setTimeout(()=>{toast('Abrindo o WhatsApp…')},300)};
+const open=v=>document.body.classList.toggle('open',v);
+$('openCart').onclick=()=>open(true);$('close').onclick=()=>open(false);$('shade').onclick=()=>open(false);
+
+/* detalhe do produto */
+let cur=null,ci=null,tam=null,qn=1,foto=0;
+function medidasHTML(p,c){
+  const m=MEDIDAS[p.med];if(!m)return '';
+  return `<h3>Tabela de medidas da fábrica</h3><small style="color:var(--soft)">${esc(m.titulo)} · medidas do corpo em centímetros</small>
+  <div class="scroll"><table><thead><tr>${m.cols.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${m.rows.map(r=>`<tr class="${fold(r[0])===fold(String(tam).replace(/n[°º]\s*/i,''))?'sel':''}">${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function paint(){
+  const p=cur,c=ci;
+  if(!c.tam.includes(tam))tam=c.tam.length===1?c.tam[0]:null;
+  $('dbox').innerHTML=`<div class="dtop"><button type="button" class="x" id="dclose" aria-label="Fechar">×</button></div>
+  <div class="dgrid"><div class="galw"><div class="gal" id="gal" tabindex="0" aria-label="Fotos">${c.fotos.map((f,i)=>`<span class="ph" role="img" aria-label="${esc(p.nome)}, cor ${esc(c.nome)}, foto ${i+1}" style="${esc(spr(f))}"></span>`).join('')}</div>
+    ${c.fotos.length>1?`<button type="button" class="nav l" data-nav="-1" aria-label="Foto anterior">‹</button><button type="button" class="nav r" data-nav="1" aria-label="Próxima foto">›</button>`:''}
+    ${c.fotos.length>1?`<div class="thumbs">${c.fotos.map((f,i)=>`<button type="button" data-th="${i}" aria-label="Foto ${i+1}" aria-current="${i===0}"><i style="${esc(spr(f))}"></i></button>`).join('')}</div>`:''}</div>
+  <div class="dbody">
+    <small style="color:var(--soft)">${esc(p.cat)} · Ref. ${esc(c.ref)}</small>
+    <h2>${esc(c.titulo)}</h2><div style="font-family:Fredoka;font-size:30px;color:var(--berry)">${brl(preco(p))}</div>
+    <div class="lbl">Cor: <span>${esc(c.nome)}</span></div>
+    <div class="cores" id="cores">${p.cores.map(k=>`<button type="button" data-cor="${esc(k.id)}" aria-pressed="${k===c}"><i style="${esc(spr(k.capa))}"></i>${esc(k.nome)}</button>`).join('')}</div>
+    <div class="lbl">Tamanho: <span>${tam?esc(tam):'escolha abaixo'}</span></div>
+    <div class="tams" id="tams">${c.tam.map(s=>`<button type="button" data-tam="${esc(s)}" aria-pressed="${s===tam}">${esc(s)}</button>`).join('')}</div>
+    <div class="buy"><div class="qty"><button type="button" data-q="-1" aria-label="Menos">−</button><output id="qn">${qn}</output><button type="button" data-q="1" aria-label="Mais">+</button></div>
+    <button type="button" class="add" id="addd">Adicionar ao pedido</button></div>
+    ${c.desc?`<h3>Descrição</h3><p>${esc(c.desc)}</p>`:''}
+    ${c.info.length?`<h3>Informações</h3><ul>${c.info.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}
+    ${medidasHTML(p,c)}
+  </div></div>`;
+  foto=0;
+  const g=$('gal');let st;
+  g.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{foto=Math.round(g.scrollLeft/g.clientWidth);$('dbox').querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-current',+b.dataset.th===foto))},80)});
+}
+const go=i=>{const g=$('gal'),n=g.children.length;foto=(i+n)%n;g.scrollTo({left:foto*g.clientWidth,behavior:'smooth'})};
+function det(p){cur=p;ci=p.cores[0];tam=null;qn=1;paint();$('det').classList.add('on');$('dbox').scrollTop=0;document.body.style.overflow='hidden'}
+const closeDet=()=>{$('det').classList.remove('on');document.body.style.overflow=''};
+$('det').onclick=e=>{
+  const t=e.target;
+  if(t.id==='det'||t.closest('#dclose')){closeDet();return}
+  const b=t.closest('button');if(!b)return;
+  if(b.dataset.nav){go(foto+ +b.dataset.nav);return}
+  if(b.dataset.th){go(+b.dataset.th);return}
+  if(b.dataset.cor){ci=cor(cur,b.dataset.cor);const top=$('dbox').scrollTop;paint();$('dbox').scrollTop=top;return}
+  if(b.dataset.tam){tam=b.dataset.tam;const top=$('dbox').scrollTop;paint();$('dbox').scrollTop=top;return}
+  if(b.dataset.q){qn=Math.max(1,qn+ +b.dataset.q);$('qn').value=qn;return}
+  if(b.id==='addd'){
+    if(!tam){toast('Escolha o tamanho');$('tams').scrollIntoView({block:'center',behavior:'smooth'});return}
+    const ex=cart.find(i=>i.ref===cur.ref&&i.cor===ci.id&&i.tam===tam);
+    ex?ex.n+=qn:cart.push({ref:cur.ref,cor:ci.id,tam,n:qn});
+    save();draw();closeDet();toast('Adicionado ao pedido ♥');
+  }
+};
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeDet();open(false)}
+  if($('det').classList.contains('on')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){go(foto+(e.key==='ArrowRight'?1:-1))}
+});
+draw();
+}
+</script>
+</body>
+</html>
