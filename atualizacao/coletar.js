@@ -20,8 +20,8 @@ fs.mkdirSync(OUT,{recursive:true});
  const get=(p,q)=>pg.evaluate(([p,q])=>new Promise(res=>$.get(p,q,d=>res(typeof d==='string'?d:JSON.stringify(d))).fail(e=>res('FAIL '+e.status))),[p,q]);
  const all=[];
  for(let p=1;p<=40;p++){
-  let t='';for(let k=0;k<4;k++){t=await get('/api/v2/produtos/catalogo',{pagina:p,limit:48,rastreio:RASTREIO});if(!t.startsWith('FAIL'))break;await pg.waitForTimeout(5000*(k+1))}
-  if(t.startsWith('FAIL'))throw new Error('catálogo página '+p+': '+t);
+  let t='';for(let k=0;k<4;k++){t=await get('/api/v2/produtos/catalogo',{pagina:p,limit:48,rastreio:RASTREIO});let ok=false;try{ok=!t.startsWith('FAIL')&&Array.isArray(JSON.parse(t).produtos)}catch(e){}if(ok)break;await pg.waitForTimeout(5000*(k+1))}
+  if(t.startsWith('FAIL')||!t.includes('"produtos"'))throw new Error('catálogo página '+p+': '+t.slice(0,200));
   const r=JSON.parse(t);all.push(...r.produtos);console.log('página',p,r.produtos.length);
   if(r.produtos.length<48)break;
  }
