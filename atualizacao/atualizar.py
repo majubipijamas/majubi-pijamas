@@ -43,8 +43,11 @@ def regras(h):
     for a,b in TX['frases'].items(): h=h.replace(a,b)
     h=re.sub(r'[ \t]+',' ',h);h=re.sub(r' +\n','\n',h);h=re.sub(r'\n{3,}','\n\n',h)
     return h.strip()
+def conserta(s):
+    """Acentos que chegam quebrados do fornecedor (ex.: 'Beb¿¿')."""
+    return re.sub(r'Beb[¿\ufffd]+','Bebê',s)
 def corname(s):
-    s=re.sub(r'\s+',' ',s).strip();s2=re.sub(r'^\d+\s*-?\s*','',s).strip(' -')
+    s=re.sub(r'\s+',' ',conserta(s)).strip();s2=re.sub(r'^\d+\s*-?\s*','',s).strip(' -')
     s2=re.sub(r'(\s+\d{4,}(\s*E\s*\d{4,})?)+$','',s2,flags=re.I).strip(' -')
     return tc(s2) if s2 else s
 TECIDOS=['viscolycra','viscose','liganete','soft touch','softh toutch','moletinho','moletom','fleece','atoalhado','plush','malha','algodão','algodao','elastano','poliéster','poliester','renda','cetim','microfibra','tricoline','flanela']
@@ -96,14 +99,17 @@ for p in P:
         if tam!=c['tam']:
             rel['tamanhos'].append(f"{p['nome']} — {c['nome']}: {', '.join(c['tam'])} → {', '.join(tam)}")
             c['tam']=tam;c['info']=[('Tamanhos: '+', '.join(tam)) if i.startswith('Tamanhos: ') else i for i in c['info']]
+        c['nome']=conserta(c['nome'])
         d2=regras(c['desc'])
         if d2!=c['desc']: rel['textos']=rel.get('textos',0)+1;c['desc']=d2
         manter.append(c)
     p['cores']=manter
-    if manter:
-        novo=float(D[str(manter[0]['id'])]['preco'])
-        if novo>0 and abs(novo-p['custo'])>0.004:
-            rel['precos'].append(f"{p['nome']}: fornecedor R$ {p['custo']:.2f} → R$ {novo:.2f}");p['custo']=novo
+    for c in manter:   # preço por cor: o fornecedor pode mudar o valor de uma cor só
+        antes=c.get('custo',p['custo']);novo=float(D[str(c['id'])]['preco'])
+        if novo>0:
+            if abs(novo-antes)>0.004: rel['precos'].append(f"{p['nome']} — {c['nome']}: fornecedor R$ {antes:.2f} → R$ {novo:.2f}")
+            c['custo']=novo
+    if manter: p['custo']=min(c['custo'] for c in manter)
 P=[p for p in P if p['cores']]
 
 # 2. produtos novos: agrupa como na extração original (mesmo título, preço e coleção, ou ligados pelo fornecedor)
@@ -168,8 +174,9 @@ for g,ids in grupos.items():
         jobs=[(x['codigo'],x['arquivo']) for x in d['fotos']['conteudo']]
         with cf.ThreadPoolExecutor(8) as ex: arqs=[a for a in ex.map(foto,jobs) if a]
         if not arqs: rel['ignorados'].append(f"{d['descricao']} (sem fotos)");continue
-        c={'id':d['codigo'],'nome':nome,'ref':ref(d),'titulo':tc(d['descricao']),'fotos':arqs,'tam':tam,'desc':desc,'info':info}
+        c={'id':d['codigo'],'custo':float(d['preco']),'nome':nome,'ref':ref(d),'titulo':tc(d['descricao']),'fotos':arqs,'tam':tam,'desc':desc,'info':info}
         alvo['cores'].append(c);novasCores.append((alvo,c))
+        alvo['custo']=min(k.get('custo',alvo['custo']) for k in alvo['cores'])
         rel['novas'].append({'produto':alvo['ref'],'nome':alvo['nome'],'cor':nome,'categoria':alvo['cat'],'novo_modelo':bool(alvo.get('_novo')),'desc':desc})
 
 # 3. folhas de fotos e miniaturas das cores novas

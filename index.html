@@ -100,7 +100,8 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--berry);outline-offs
 .p .in{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .p h3{font-size:17px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .p small{color:var(--soft)}
-.p .pr{font-family:Fredoka;font-size:24px;color:var(--berry);margin-top:auto}
+.p .pr small{font-size:.6em;font-weight:700;opacity:.75}
+.pr{font-family:Fredoka;font-size:24px;color:var(--berry);margin-top:auto}
 .dots{display:flex;flex-wrap:wrap;gap:4px}
 .dots i{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background-color:var(--line);background-repeat:no-repeat}
 .dots span{font-size:13px;color:var(--soft);align-self:center}
@@ -229,7 +230,9 @@ const CATS = ['Pijamas','Camisolas e robes','Roupões','Acessórios'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const preco=p=>Math.round(p.custo*CONFIG.marcacao*100)/100;
+/* cada cor pode ter o seu valor (c.custo); sem ele, vale o do modelo */
+const preco=(p,c)=>Math.round(((c&&c.custo)||p.custo)*CONFIG.marcacao*100)/100;
+const precoCard=(p,c)=>{const v=p.cores.map(k=>preco(p,k)),mn=Math.min(...v);return new Set(v).size>1?`<small>a partir de</small> ${brl(mn)}`:brl(preco(p,c))};
 const prod=r=>PRODUTOS.find(p=>p.ref===r);
 const cor=(p,id)=>p&&(p.cores.find(c=>c.id===id)||p.cores[0]);
 const spr=r=>{const [u,i,c,w]=String(r).split('|'),n=+i,C=+c,R=+w;return `background-image:url('${encodeURI(u)}');background-size:${C*100}% ${R*100}%;background-position:${C>1?(n%C)/(C-1)*100:0}% ${R>1?Math.floor(n/C)/(R-1)*100:0}%`};
@@ -281,7 +284,7 @@ function render(){
     <button type="button" class="see" aria-label="Ver ${esc(p.nome)}"><span class="ph" role="img" aria-label="${esc(p.nome)}" data-bg="${esc(c.capa)}"></span></button>
     <div class="in"><small>${esc(p.cat)} · Ref. ${esc(p.modelo)}</small><button type="button" class="see"><h3>${esc(p.nome)}</h3></button>
     <div class="dots">${p.cores.slice(0,6).map(k=>`<i title="${esc(k.nome)}" data-bg="${esc(k.capa)}"></i>`).join('')}<span>${p.cores.length===1?'1 cor':p.cores.length+' cores'}</span></div>
-    <div class="pr">${brl(preco(p))}</div>
+    <div class="pr">${precoCard(p,c)}</div>
     <button type="button" class="add pick">Escolher cor e tamanho</button></div></article>`}).join('')
     :'<p class="empty">Nenhum produto encontrado.</p>';
   lazy($('grid'));
@@ -306,9 +309,9 @@ try{cart=JSON.parse(localStorage.getItem('majubi-cart')||'[]').filter(i=>{const 
 try{$('nome').value=localStorage.getItem('majubi-nome')||'';$('cidade').value=localStorage.getItem('majubi-cidade')||''}catch(e){}
 const save=()=>{try{localStorage.setItem('majubi-cart',JSON.stringify(cart))}catch(e){}};
 let tt;const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1600)};
-const total=()=>cart.reduce((s,i)=>s+preco(prod(i.ref))*i.n,0);
+const total=()=>cart.reduce((s,i)=>{const p=prod(i.ref);return s+preco(p,cor(p,i.cor))*i.n},0);
 function msg(){
-  const linhas=cart.map(i=>{const p=prod(i.ref),c=cor(p,i.cor);return `• ${i.n}x ${p.nome}\n   Cor: ${c.nome} – Tam. ${i.tam} – Ref. ${c.ref} – ${brl(preco(p)*i.n)}`});
+  const linhas=cart.map(i=>{const p=prod(i.ref),c=cor(p,i.cor);return `• ${i.n}x ${p.nome}\n   Cor: ${c.nome} – Tam. ${i.tam} – Ref. ${c.ref} – ${brl(preco(p,c)*i.n)}`});
   return `Olá, Majubi! Quero fazer meu pedido 🧸\n\n*Nome:* ${$('nome').value.trim()}`+
     ($('cidade').value.trim()?`\n*Bairro/cidade:* ${$('cidade').value.trim()}`:'')+
     `\n*Pedido com fechamento em:* ${dataTxt}\n\n${linhas.join('\n')}\n\n*Total:* ${brl(total())}`+
@@ -317,7 +320,7 @@ function msg(){
 function draw(){
   $('count').textContent=cart.reduce((s,i)=>s+i.n,0);
   $('items').innerHTML=cart.length?cart.map((i,k)=>{const p=prod(i.ref),c=cor(p,i.cor);return `<div class="it"><i style="${esc(spr(c.capa))}"></i>
-    <div><b>${esc(p.nome)}</b><small>${esc(c.nome)} · Tam. ${esc(i.tam)} · ${i.n} un. · ${brl(preco(p)*i.n)}</small></div>
+    <div><b>${esc(p.nome)}</b><small>${esc(c.nome)} · Tam. ${esc(i.tam)} · ${i.n} un. · ${brl(preco(p,c)*i.n)}</small></div>
     <button type="button" class="rm" data-k="${k}">Remover</button></div>`}).join('')
     :'<p class="msg" style="padding:24px 0">Seu pedido está vazio. Escolha seus produtos no catálogo.</p>';
   $('total').textContent=brl(total());
@@ -349,7 +352,7 @@ function paint(){
     ${c.fotos.length>1?`<div class="thumbs">${c.fotos.map((f,i)=>`<button type="button" data-th="${i}" aria-label="Foto ${i+1}" aria-current="${i===0}"><i style="${esc(spr(f))}"></i></button>`).join('')}</div>`:''}</div>
   <div class="dbody">
     <small style="color:var(--soft)">${esc(p.cat)} · Ref. ${esc(c.ref)}</small>
-    <h2>${esc(c.titulo)}</h2><div style="font-family:Fredoka;font-size:30px;color:var(--berry)">${brl(preco(p))}</div>
+    <h2>${esc(c.titulo)}</h2><div style="font-family:Fredoka;font-size:30px;color:var(--berry)">${brl(preco(p,c))}</div>
     <div class="lbl">Cor: <span>${esc(c.nome)}</span></div>
     <div class="cores" id="cores">${p.cores.map(k=>`<button type="button" data-cor="${esc(k.id)}" aria-pressed="${k===c}"><i style="${esc(spr(k.capa))}"></i>${esc(k.nome)}</button>`).join('')}</div>
     <div class="lbl">Tamanho: <span>${tam?esc(tam):'escolha abaixo'}</span></div>
