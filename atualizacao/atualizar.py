@@ -45,7 +45,8 @@ def regras(h):
     return h.strip()
 def conserta(s):
     """Acentos que chegam quebrados do fornecedor (ex.: 'Beb¿¿')."""
-    return re.sub(r'Beb[¿\ufffd]+','Bebê',s)
+    s=re.sub(r'Beb[¿\ufffd]+','Bebê',s)
+    return re.sub(r'\s+',' ',re.sub(r'\bOP\b','',s)).strip(' -')   # sigla do fornecedor nos nomes de cor
 def corname(s):
     s=re.sub(r'\s+',' ',conserta(s)).strip();s2=re.sub(r'^\d+\s*-?\s*','',s).strip(' -')
     s2=re.sub(r'(\s+\d{4,}(\s*E\s*\d{4,})?)+$','',s2,flags=re.I).strip(' -')
@@ -104,6 +105,9 @@ for p in P:
         if d2!=c['desc']: rel['textos']=rel.get('textos',0)+1;c['desc']=d2
         manter.append(c)
     p['cores']=manter
+    cnt=collections.Counter(c['nome'] for c in manter)   # nomes repetidos ganham o número da cor da fábrica
+    for c in manter:
+        if cnt[c['nome']]>1: c['nome']=f"{c['nome']} ({c['ref'].split('-')[-1].strip()})"
     for c in manter:   # preço por cor: o fornecedor pode mudar o valor de uma cor só
         antes=c.get('custo',p['custo']);novo=float(D[str(c['id'])]['preco'])
         if novo>0:
